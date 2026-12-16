@@ -14,7 +14,10 @@ from datetime import date
 
 menuOptions = ["1", "2", "3", "4"]
 
-todayDate = str(date.today())
+todayDate = date.today().strftime("%d/%m/%Y")
+
+
+
 
 # This is the UI for the Health and Wellness system
 
@@ -30,8 +33,8 @@ def addMeal():
     calories = int(input("How many calories did those items have together?: "))
     if todayDate not in mealTracker:
         mealTracker[todayDate] = {}
-    mealTracker[todayDate]["ate"] = itemsConsumed
-    mealTracker[todayDate]["ate"]["calories"] = calories
+    mealTracker[todayDate][itemsConsumed] = itemsConsumed
+    mealTracker[todayDate][itemsConsumed]["calories"] = calories
 
     print(f"Your meal has been added to {todayDate}. You can inspect the meal {itemsConsumed} it if you select option 3 in \
     the main menu.")
@@ -73,20 +76,47 @@ def addWorkout():
 
 
 def inspectDate(date):
-        if date.count("/") == 2 and len(date) == 10:
-            print(f'''
-            Meals Recorded today
-            
-            
-            ''')
+    caloriesGained = 0
+    caloriesBurnt = 0
+    mealList = []
+    workoutList = []
+    workoutDList = []
+    if date.count("/") == 2 and len(date) == 10 and date in mealTracker:
+        for mealName, meal in mealTracker[date].items():
+            mealList.append(mealName)
+            caloriesGained += meal["calories"]
 
+        for workoutName, workout in workoutTracker[date].items():
+            caloriesBurnt += workout["calories"]
+            workoutList.append(workoutName)
+            workoutDList.append(workout["description"])
 
+        print("Meals:")
+        for i in range(len(mealList)):
+            print(mealList[i])
+            print("Calories:", mealTracker[date][mealList[i]]["calories"])
+        for i in range(len(workoutList)):
+            print(workoutList[i])
+            print("Calories Burnt: ", workoutTracker[date][workoutList[i]]["caloriesBurnt"])
+            if workoutTracker[date][workoutList[i]]["description"] != "No description provided.":
+                print("Workout Description: ", workoutTracker[date][workoutList[i]]["description"])
+
+        if caloriesBurnt > caloriesGained:
+            print(f"\nYou burned: {caloriesBurnt-caloriesGained} today.")
+        elif caloriesBurnt == caloriesGained:
+            print("You ate and burned the same amount of calories today! Right on!")
+        elif caloriesBurnt < caloriesGained:
+            print(f"\nYou gained: {caloriesGained-caloriesBurnt} today.")
         else:
-            print(f"{date} is not a valid date. It may not be a valid format or it is not a date you have recorded."
+            print("\nWhat the hell did you do?!!! How'd you get here?!")
+
+
+    else:
+        print(f"{date} is not a valid date. It may not be a valid format or it is not a date you have recorded."
                   f"\nCheck the format again. (MM/DD/YYYY) and make sure that"
                   f"for numbers less than 10 have a 0 before them. (Such as 8 becoming 08)")
-            print("\nExample: 09/20/2009 (September 20th, 2009)")
-            print("\nTo retry this or another date, select option 3 again.")
+        print("\nExample: 09/20/2009 (September 20th, 2009)")
+        print("\nTo retry this or another date, select option 3 again.")
 
 
 
