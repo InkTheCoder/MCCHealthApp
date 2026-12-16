@@ -94,7 +94,7 @@ def main():
 
     idChoice = 0 # Because some goob made it after the loop.
 
-    while idChoice not in menuOptions:
+    while idChoice != "4":
         # print menu - We will be adding to these as we go throughout the course
         print("### Health and Wellness App ###")
         print("1. Add Meal")
@@ -103,12 +103,12 @@ def main():
         print("4. Exit")
 
         # get input
-        idChoice = str(input("Choose operation: "))
+        idChoice = (input("Choose operation: "))
 
         if idChoice not in menuOptions:
             while idChoice not in menuOptions:
                 print(f"{idChoice} is not a valid option. Please choose between 1 and {len(menuOptions)}.")
-                idChoice = int(input("Choose a VALID operation: "))
+                idChoice = (input("Choose a VALID operation: "))
                 # Whoa. It did that for me?
 
         # call other functions based on input - You need to do this
