@@ -31,7 +31,7 @@ def addMeal():
     if todayDate not in mealTracker:
         mealTracker[todayDate] = {}
     mealTracker[todayDate]["ate"] = itemsConsumed
-    mealTracker[todayDate]["calories"] = calories
+    mealTracker[todayDate]["ate"]["calories"] = calories
 
     print(f"Your meal has been added to {todayDate}. You can inspect the meal {itemsConsumed} it if you select option 3 in \
     the main menu.")
@@ -67,14 +67,20 @@ def addWorkout():
         description = input("Add a description to your workout: \n\n")
 
     workoutTracker[todayDate]["workoutName"] = workoutName
-    workoutTracker[todayDate]["burntCalories"] = burnt
-    workoutTracker[todayDate]["description"] = description
+    workoutTracker[todayDate]["workoutName"]["burntCalories"] = burnt
+    workoutTracker[todayDate]["workoutName"]["description"] = description
 
 
 
 def inspectDate(date):
         if date.count("/") == 2 and len(date) == 10:
-            pass
+            print(f'''
+            Meals Recorded today
+            
+            
+            ''')
+
+
         else:
             print(f"{date} is not a valid date. It may not be a valid format or it is not a date you have recorded."
                   f"\nCheck the format again. (MM/DD/YYYY) and make sure that"
