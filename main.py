@@ -12,7 +12,7 @@
 from random import choice
 from datetime import date
 
-todayDate = date.today()
+todayDate = str(date.today())
 
 # This is the UI for the Health and Wellness system
 
@@ -24,9 +24,13 @@ workoutTracker = {} # each entry is the calorie count burned from the workout
 # TODO: Create functions to add meal, add workout and search via date in the dictionary.
 
 def addMeal():
-    itemsConsumed = input("Name what you had eaten: ")
-    calories = input("How many calories did those items have together?: ")
-    # mealTracker[todayDate]
+    itemsConsumed = str(input("Name what you had eaten: "))
+    calories = int(input("How many calories did those items have together?: "))
+    if todayDate not in mealTracker:
+        mealTracker[todayDate] = {}
+    mealTracker[todayDate]["Eaten"] = itemsConsumed
+    mealTracker[todayDate]["Calories"] = calories
+
 
 
 def main():
@@ -44,7 +48,7 @@ def main():
         # get input
         idChoice = int(input("Choose operation: "))
 
-        if not idChoice >= 1 and choice <= 4:
+        if not idChoice >= 1 and idChoice <= 4:
             while idChoice < 0 or idChoice > 4:
                 print(f"{idChoice} is not a valid option. Please choose between 1 and 4.")
                 idChoice = int(input("Choose a VALID operation: "))
@@ -60,7 +64,7 @@ def main():
         elif idChoice == 3:
             pass
         elif idChoice == 4:
-            print("System Exitting...")
+            print("System Exiting...")
             break
 
 
