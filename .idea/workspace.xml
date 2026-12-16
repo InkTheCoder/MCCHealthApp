@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b395cacd-5f57-4cba-866b-90655956e188" name="Changes" comment="Fixed dictionary nesting bugs and date formatting bugs. &#10;&#10;Also, you're allowed to eat and not workout or vice versa. I fixed that bug. You should always eat, though.&#10;&#10;Damn you PyCharm and your IDE autofill. Made me think that you had the correct format.">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-    </list>
+    <list default="true" id="b395cacd-5f57-4cba-866b-90655956e188" name="Changes" comment="Reconstructed the date via function to fit formatting logic. (This has been omitted, but I thought to leave it as proof I tried)&#10;&#10;You can now inspect a date and receive the relevant information.&#10;&#10;Apparently, the &quot;datetime&quot; module is versatile and I don't need to reconstruct the date." />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -23,109 +20,109 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "InkTheCoder"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;InkTheCoder&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/InkTheCoder/MCCHealthApp.git",
-    "accountId": "873a9e07-9add-4559-8be1-deedf53c3401"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/InkTheCoder/MCCHealthApp.git&quot;,
+    &quot;accountId&quot;: &quot;873a9e07-9add-4559-8be1-deedf53c3401&quot;
   }
-}]]></component>
+}</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000005654035" />
-      <entry key="MS500" value="1.0141407259825455" />
-      <entry key="S2" value="1.3448402304567653" />
-      <entry key="S5" value="1.65320149592756" />
-      <entry key="S10" value="1.8082088195061718" />
-      <entry key="S30" value="1.931482131813429" />
-      <entry key="S60" value="1.965133225168144" />
-      <entry key="M2" value="1.9830027299203197" />
-      <entry key="M5" value="2.9355015730153036" />
-      <entry key="M10" value="16.57338688674977" />
-      <entry key="M15" value="42.5978552355699" />
-      <entry key="M30" value="131.43713307537857" />
-      <entry key="H1" value="276.8652818406631" />
-      <entry key="H2" value="478.90058188244626" />
-      <entry key="H4" value="690.2996092535558" />
-      <entry key="D1" value="1060.3662249876284" />
-      <entry key="W1" value="1185.9380030323143" />
+      <entry key="MS100" value="1.0000000022931852" />
+      <entry key="MS500" value="1.0187106047596708" />
+      <entry key="S2" value="1.3698468773147507" />
+      <entry key="S5" value="1.6717747289140648" />
+      <entry key="S10" value="1.8244021125601668" />
+      <entry key="S30" value="2.1047994385249447" />
+      <entry key="S60" value="2.4026576330667258" />
+      <entry key="M2" value="2.846226527774407" />
+      <entry key="M5" value="4.052585096961723" />
+      <entry key="M10" value="13.605752276721207" />
+      <entry key="M15" value="34.74889911363947" />
+      <entry key="M30" value="116.54845835468804" />
+      <entry key="H1" value="260.35482012190647" />
+      <entry key="H2" value="464.7245291257669" />
+      <entry key="H4" value="680.8093626895486" />
+      <entry key="D1" value="1060.1445019372038" />
+      <entry key="W1" value="1188.422592689069" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="4.18809589993863E-298" />
-      <entry key="S5" value="1.152279893929649E-119" />
-      <entry key="S10" value="3.9305955052071636E-60" />
-      <entry key="S30" value="2.7194022860036964E-20" />
-      <entry key="S60" value="3.727593350612994E-10" />
-      <entry key="M2" value="5.870652111938734E-5" />
-      <entry key="M5" value="0.09769005926741318" />
-      <entry key="M10" value="1.5417705563993516" />
-      <entry key="M15" value="4.395312961776222" />
-      <entry key="M30" value="14.083997974436937" />
-      <entry key="H1" value="27.71124239763418" />
-      <entry key="H2" value="42.60220984643515" />
-      <entry key="H4" value="56.08916396451026" />
-      <entry key="D1" value="78.12848658499658" />
-      <entry key="W1" value="85.52321334826009" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.6984719338631953E-142" />
+      <entry key="S10" value="1.5090670920009588E-71" />
+      <entry key="S30" value="4.258175172425449E-24" />
+      <entry key="S60" value="4.664483497558384E-12" />
+      <entry key="M2" value="6.5671035098654865E-6" />
+      <entry key="M5" value="0.04067479563859923" />
+      <entry key="M10" value="0.994849190353199" />
+      <entry key="M15" value="3.2820722661430626" />
+      <entry key="M30" value="12.170407550363407" />
+      <entry key="H1" value="25.75998353648826" />
+      <entry key="H2" value="41.07493824815346" />
+      <entry key="H4" value="55.07460140194703" />
+      <entry key="D1" value="77.89115511254352" />
+      <entry key="W1" value="85.48605144183071" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8645372316394278" />
-      <entry key="MS500" value="0.9840165455124479" />
-      <entry key="S2" value="1.3285078463384217" />
-      <entry key="S5" value="1.6433590159282994" />
-      <entry key="S10" value="1.8024521611849247" />
-      <entry key="S30" value="1.9293413405827213" />
-      <entry key="S60" value="1.964032511638298" />
-      <entry key="M2" value="1.9825023342881456" />
-      <entry key="M5" value="3.032308402495428" />
-      <entry key="M10" value="18.10672272853948" />
-      <entry key="M15" value="46.97363886520267" />
-      <entry key="M30" value="145.48330523609687" />
-      <entry key="H1" value="304.53639163737216" />
-      <entry key="H2" value="521.4714645828595" />
-      <entry key="H4" value="746.3683118853534" />
-      <entry key="D1" value="1138.4901033366225" />
-      <entry key="W1" value="1271.460504368661" />
+      <entry key="MS100" value="2.3975628526684306E-6" />
+      <entry key="MS500" value="0.0777207960779122" />
+      <entry key="S2" value="0.7486650460127019" />
+      <entry key="S5" value="1.3227017368257612" />
+      <entry key="S10" value="1.6248673633146065" />
+      <entry key="S30" value="2.024102625798119" />
+      <entry key="S60" value="2.355566264519268" />
+      <entry key="M2" value="2.8195991529934576" />
+      <entry key="M5" value="4.081247285618985" />
+      <entry key="M10" value="14.589135793333806" />
+      <entry key="M15" value="38.01232583597969" />
+      <entry key="M30" value="128.68412389017604" />
+      <entry key="H1" value="286.0764629525632" />
+      <entry key="H2" value="505.7687447239483" />
+      <entry key="H4" value="735.8636131924297" />
+      <entry key="D1" value="1138.0310194774588" />
+      <entry key="W1" value="1273.907926236345" />
     </decayedShown>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 3,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3NWbyo5tspCyvdqIEpRfb6SUc9M" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "master",
-    "last_opened_file_path": "C:/Users/infoprogrammingstude/PycharmProjects/HealthAppProject",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "Errors"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/infoprogrammingstude/PycharmProjects/HealthAppProject&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;Errors&quot;
   },
-  "keyToStringList": {
-    "ChangesTree.GroupingKeys": [
-      "directory",
-      "repository"
+  &quot;keyToStringList&quot;: {
+    &quot;ChangesTree.GroupingKeys&quot;: [
+      &quot;directory&quot;,
+      &quot;repository&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\infoprogrammingstude\PycharmProjects\HealthAppProject" />
@@ -145,7 +142,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1797366028128</updated>
-      <workItem from="1797366029049" duration="16558000" />
+      <workItem from="1797366029049" duration="17352000" />
     </task>
     <task id="LOCAL-00001" summary="Tried to develop an empty repo.">
       <option name="closed" value="true" />
@@ -203,7 +200,23 @@
       <option name="project" value="LOCAL" />
       <updated>1797446346204</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Reconstructed the date via function to fit formatting logic. (This has been omitted, but I thought to leave it as proof I tried)&#10;&#10;You can now inspect a date and receive the relevant information.&#10;&#10;Apparently, the &quot;datetime&quot; module is versatile and I don't need to reconstruct the date.">
+      <option name="closed" value="true" />
+      <created>1797449049764</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1797449049764</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Reconstructed the date via function to fit formatting logic. (This has been omitted, but I thought to leave it as proof I tried)&#10;&#10;You can now inspect a date and receive the relevant information.&#10;&#10;Apparently, the &quot;datetime&quot; module is versatile and I don't need to reconstruct the date.">
+      <option name="closed" value="true" />
+      <created>1797449063302</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1797449063302</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -214,6 +227,7 @@
     <MESSAGE value="In-Dev Version. Not functional." />
     <MESSAGE value="Added the following functions:&#10;&#10;addMeal() - No parameters&#10;addWorkout() - No parameters&#10;&#10;Defended against multiple &quot;valueError&quot; by switching the integer comparisons to string comparisons.&#10;&#10;Added a [menuOptions] as a list to expand upon the choices of the menu if it is to change. &#10;&#10;Adjusted the string for an invalid main menu option to include the length of [menuOptions].&#10;&#10;Declared description with a placeholder value of &quot;No description provided.&quot;&#10;&#10;Clarified the &quot;MM/DD/YYYY&quot; format if a user failed to follow the format." />
     <MESSAGE value="Added the following functions:&#10;&#10;addMeal() - No parameters&#10;addWorkout() - No parameters&#10;&#10;Defended against multiple &quot;valueError&quot; by switching the integer comparisons to string comparisons.&#10;&#10;Added a [menuOptions] as a list to expand upon the choices of the menu if it is to change. &#10;&#10;Adjusted the string for an invalid main menu option to include the length of [menuOptions].&#10;&#10;Declared description with a placeholder value of &quot;No description provided.&quot;&#10;&#10;Clarified the &quot;MM/DD/YYYY&quot; format if a user failed to follow the format. Is preliminary as has multiple technical flaws.&#10;&#10;In-Dev State. Unfinished." />
+    <MESSAGE value="Fixed dictionary nesting bugs and date formatting bugs. &#10;&#10;Also, you're allowed to eat and not workout or vice versa. I fixed that bug. You should always eat, though.&#10;&#10;Damn you PyCharm and your IDE autofill. Made me think that you had the correct format." />
     <MESSAGE value="Reconstructed the date via function to fit formatting logic. (This has been omitted, but I thought to leave it as proof I tried)&#10;&#10;You can now inspect a date and receive the relevant information.&#10;&#10;Apparently, the &quot;datetime&quot; module is versatile and I don't need to reconstruct the date." />
     <option name="LAST_COMMIT_MESSAGE" value="Reconstructed the date via function to fit formatting logic. (This has been omitted, but I thought to leave it as proof I tried)&#10;&#10;You can now inspect a date and receive the relevant information.&#10;&#10;Apparently, the &quot;datetime&quot; module is versatile and I don't need to reconstruct the date." />
   </component>
