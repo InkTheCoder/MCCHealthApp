@@ -43,7 +43,7 @@ def addWorkout():
     addDetail = 0
     description = "No description provided."
     workoutName = (input("What workout did you do today?: "))
-    burnt = input(int(f"How many calories did you burn during {workoutName}?: "))
+    burnt = int(input(f"How many calories did you burn during {workoutName}?: "))
 
     print('''
     "Would you like to add a description to your workout?
