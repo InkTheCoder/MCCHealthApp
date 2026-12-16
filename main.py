@@ -12,6 +12,8 @@
 from random import choice
 from datetime import date
 
+menuOptions = ["1", "2", "3", "4"]
+
 todayDate = str(date.today())
 
 # This is the UI for the Health and Wellness system
@@ -28,8 +30,57 @@ def addMeal():
     calories = int(input("How many calories did those items have together?: "))
     if todayDate not in mealTracker:
         mealTracker[todayDate] = {}
-    mealTracker[todayDate]["Eaten"] = itemsConsumed
-    mealTracker[todayDate]["Calories"] = calories
+    mealTracker[todayDate]["ate"] = itemsConsumed
+    mealTracker[todayDate]["calories"] = calories
+
+    print(f"Your meal has been added to {todayDate}. You can inspect the meal {itemsConsumed} it if you select option 3 in \
+    the main menu.")
+
+def addWorkout():
+    addDetail = 0
+    description = "No description provided."
+    workoutName = (input("What workout did you do today?: "))
+    burnt = input(f"How many calories did you burn during {workoutName}?: ")
+
+    print('''
+    "Would you like to add a description to your workout?
+    
+    1. Add a description.
+    2. Skip.
+    
+    ''')
+
+    addDetail = input("Select an option from the list: ")
+    while addDetail not in ["1", "2"]:
+        print(f"{addDetail} is not a valid option. Please choose between 1 and 2.")
+        print('''
+            
+            "Would you like to add a description to your workout?
+
+            1. Add details
+            2. Skip.
+
+            ''')
+        addDetail = input("Please select a VALID option: ")
+
+    if addDetail == "1":
+        description = input("Add a description to your workout: \n\n")
+
+    workoutTracker[todayDate]["workoutName"] = workoutName
+    workoutTracker[todayDate]["burntCalories"] = burnt
+    workoutTracker[todayDate]["description"] = description
+
+
+
+def inspectDate(date):
+        if date.count("/") == 2 and len(date) == 10:
+            pass
+        else:
+            print(f"{date} is not a valid date. It may not be a valid format or it is not a date you have recorded."
+                  f"\nCheck the format again. (MM/DD/YYYY) and make sure that"
+                  f"for numbers less than 10 have a 0 before them. (Such as 8 becoming 08)")
+            print("\nExample: 09/20/2009 (September 20th, 2009)")
+            print("\nTo retry this or another date, select option 3 again.")
 
 
 
@@ -37,7 +88,7 @@ def main():
 
     idChoice = 0 # Because some goob made it after the loop.
 
-    while idChoice != 4:
+    while idChoice not in menuOptions:
         # print menu - We will be adding to these as we go throughout the course
         print("### Health and Wellness App ###")
         print("1. Add Meal")
@@ -46,24 +97,25 @@ def main():
         print("4. Exit")
 
         # get input
-        idChoice = int(input("Choose operation: "))
+        idChoice = str(input("Choose operation: "))
 
-        if not idChoice >= 1 and idChoice <= 4:
-            while idChoice < 0 or idChoice > 4:
-                print(f"{idChoice} is not a valid option. Please choose between 1 and 4.")
+        if idChoice not in menuOptions:
+            while idChoice not in menuOptions:
+                print(f"{idChoice} is not a valid option. Please choose between 1 and {len(menuOptions)}.")
                 idChoice = int(input("Choose a VALID operation: "))
                 # Whoa. It did that for me?
 
         # call other functions based on input - You need to do this
 
         # TODO: You need to create other functions outside of main and call them here for each operation.
-        if idChoice == 1:
-            pass
-        elif idChoice == 2:
-            pass
-        elif idChoice == 3:
-            pass
-        elif idChoice == 4:
+        if idChoice == "1":
+            addMeal()
+        elif idChoice == "2":
+            addWorkout()
+        elif idChoice == "3":
+            inspectDate(input("Using the format of MM/DD/YYYY (Month/Day/Year), please enter which date you'd like"
+                              " to search: "))
+        elif idChoice == "4":
             print("System Exiting...")
             break
 
