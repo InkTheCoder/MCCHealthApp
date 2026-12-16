@@ -14,7 +14,7 @@ from datetime import date
 
 menuOptions = ["1", "2", "3", "4"]
 
-todayDate = date.today().strftime("%d/%m/%Y")
+todayDate = date.today().strftime("%m/%d/%Y")
 
 
 
@@ -33,7 +33,7 @@ def addMeal():
     calories = int(input("How many calories did those items have together?: "))
     if todayDate not in mealTracker:
         mealTracker[todayDate] = {}
-    mealTracker[todayDate][itemsConsumed] = itemsConsumed
+    mealTracker[todayDate][itemsConsumed] = {}
     mealTracker[todayDate][itemsConsumed]["calories"] = calories
 
     print(f"Your meal has been added to {todayDate}. You can inspect the meal {itemsConsumed} it if you select option 3 in \
@@ -43,7 +43,7 @@ def addWorkout():
     addDetail = 0
     description = "No description provided."
     workoutName = (input("What workout did you do today?: "))
-    burnt = input(f"How many calories did you burn during {workoutName}?: ")
+    burnt = input(int(f"How many calories did you burn during {workoutName}?: "))
 
     print('''
     "Would you like to add a description to your workout?
@@ -69,7 +69,10 @@ def addWorkout():
     if addDetail == "1":
         description = input("Add a description to your workout: \n\n")
 
-    workoutTracker[todayDate]["workoutName"] = workoutName
+    if todayDate not in workoutTracker:
+        workoutTracker[todayDate] = {}
+
+    workoutTracker[todayDate][workoutName] = {}
     workoutTracker[todayDate]["workoutName"]["burntCalories"] = burnt
     workoutTracker[todayDate]["workoutName"]["description"] = description
 
@@ -81,7 +84,7 @@ def inspectDate(date):
     mealList = []
     workoutList = []
     workoutDList = []
-    if date.count("/") == 2 and len(date) == 10 and date in mealTracker:
+    if date.count("/") == 2 and len(date) == 10 and date in mealTracker or workoutTracker:
         for mealName, meal in mealTracker[date].items():
             mealList.append(mealName)
             caloriesGained += meal["calories"]
@@ -92,14 +95,16 @@ def inspectDate(date):
             workoutDList.append(workout["description"])
 
         print("Meals:")
-        for i in range(len(mealList)):
-            print(mealList[i])
-            print("Calories:", mealTracker[date][mealList[i]]["calories"])
-        for i in range(len(workoutList)):
-            print(workoutList[i])
-            print("Calories Burnt: ", workoutTracker[date][workoutList[i]]["caloriesBurnt"])
-            if workoutTracker[date][workoutList[i]]["description"] != "No description provided.":
-                print("Workout Description: ", workoutTracker[date][workoutList[i]]["description"])
+        if date in mealTracker[date]:
+            for i in range(len(mealList)):
+                print(mealList[i])
+                print("Calories:", mealTracker[date][mealList[i]]["burntCalories"])
+        if date in workoutTracker[date]:
+            for i in range(len(workoutList)):
+                print(workoutList[i])
+                print("Calories Burnt: ", workoutTracker[date][workoutList[i]]["burntCalories"])
+                if workoutTracker[date][workoutList[i]]["description"] != "No description provided.":
+                    print("Workout Description: ", workoutTracker[date][workoutList[i]]["description"])
 
         if caloriesBurnt > caloriesGained:
             print(f"\nYou burned: {caloriesBurnt-caloriesGained} today.")
