@@ -21,30 +21,32 @@ todayDate = date.today().strftime("%m/%d/%Y")
 
 # This is the UI for the Health and Wellness system
 
-# global dictionaries for meal and workout
-# keys are date - in string format - for now
+# Global dictionaries for meal and workout
+# I changed the format for dates to be MM/DD/YYY. Thank me later.
+
+
 mealTracker = {} # each value is the calorie count for the meal
-workoutTracker = {} # each entry is the calorie count burned from the workout
+workoutTracker = {} # Each entry is the calorie count burned from the workout
 
-# TODO: Create functions to add meal, add workout and search via date in the dictionary.
-
-def addMeal():
+def addMeal(): #This adds a meal to the mealTracker dictionary.
     itemsConsumed = str(input("Name what you had eaten: "))
     calories = int(input("How many calories did those items have together?: "))
     if todayDate not in mealTracker:
-        mealTracker[todayDate] = {}
-    mealTracker[todayDate][itemsConsumed] = {}
-    mealTracker[todayDate][itemsConsumed]["calories"] = calories
+        mealTracker[todayDate] = {} #If the date is not already in our dictionary, it makes a dictionary
+        # named after the date
+    mealTracker[todayDate][itemsConsumed] = {} #Makes a nested dictionary with the name of the meal.
+    mealTracker[todayDate][itemsConsumed]["calories"] = calories #Then it puts the calories into it.
 
     print(f"Your meal has been added to {todayDate}. You can inspect the meal {itemsConsumed} it if you select option 3 in \
     the main menu.")
 
-def addWorkout():
-    addDetail = 0
-    description = "No description provided."
-    workoutName = (input("What workout did you do today?: "))
+def addWorkout(): #This adds a workout when called.
+    addDetail = 0 #A defensive declaration. I didn't feel comfortable not having it. Sue me. (Please don't)
+    description = "No description provided." #Declares description.
+    workoutName = (input("What workout did you do today?: ")) #Asks for the workout name and calories
     burnt = int(input(f"How many calories did you burn during {workoutName}?: "))
 
+    #Below is just adding details.
     print('''
     "Would you like to add a description to your workout?
     
@@ -69,7 +71,9 @@ def addWorkout():
     if addDetail == "1":
         description = input("Add a description to your workout: \n\n")
 
-    if todayDate not in workoutTracker:
+    #This is where description code stops.
+
+    if todayDate not in workoutTracker: #Then it adds the workout to the workoutTracker dictionary and makes keys!!!
         workoutTracker[todayDate] = {}
 
     workoutTracker[todayDate][workoutName] = {}
@@ -78,13 +82,20 @@ def addWorkout():
 
 
 
-def inspectDate(date):
+def inspectDate(date): #When called, it lists all the meals and workouts and their calories.
+    # Also it tells you if you were fat today or not.
+
+    #Declaring the relevant variables.
     caloriesGained = 0
     caloriesBurnt = 0
     mealList = []
     workoutList = []
     workoutDList = []
+
+    #This makes sure that the dates are all pretty and stuff and aren't like: "TwelveChar//"
     if date.count("/") == 2 and len(date) == 10 and date in mealTracker or workoutTracker:
+
+        #These two for loops add up the calorie values in both the workout and meal dictionaries.
         for mealName, meal in mealTracker[date].items():
             mealList.append(mealName)
             caloriesGained += meal["calories"]
@@ -94,6 +105,9 @@ def inspectDate(date):
             workoutList.append(workoutName)
             workoutDList.append(workout["description"])
 
+
+        #Then this big chunk of text (from this line to the indented print statement) is for printing the
+        # names and values of the workouts and meals.
         print("Meals:")
         if date in mealTracker[date]:
             for i in range(len(mealList)):
@@ -106,6 +120,9 @@ def inspectDate(date):
                 if workoutTracker[date][workoutList[i]]["description"] != "No description provided.":
                     print("Workout Description: ", workoutTracker[date][workoutList[i]]["description"])
 
+
+        #This is the part that tells you if you're fat or not.
+
         if caloriesBurnt > caloriesGained:
             print(f"\nYou burned: {caloriesBurnt-caloriesGained} today.")
         elif caloriesBurnt == caloriesGained:
@@ -117,6 +134,8 @@ def inspectDate(date):
 
 
     else:
+
+        #If your date wasn't valid,  you get this.
         print(f"{date} is not a valid date. It may not be a valid format or it is not a date you have recorded."
                   f"\nCheck the format again. (MM/DD/YYYY) and make sure that"
                   f"for numbers less than 10 have a 0 before them. (Such as 8 becoming 08)")
@@ -125,9 +144,9 @@ def inspectDate(date):
 
 
 
-def main():
+def main(): #The main code. Duh.
 
-    idChoice = 0 # Because some goob made it after the loop.
+    idChoice = 0 # Because some goob declared it after the loop.
 
     while idChoice != "4":
         # print menu - We will be adding to these as we go throughout the course
@@ -137,7 +156,7 @@ def main():
         print("3. Search Date")
         print("4. Exit")
 
-        # get input
+        # Get's the input.
         idChoice = (input("Choose operation: "))
 
         if idChoice not in menuOptions:
@@ -146,9 +165,8 @@ def main():
                 idChoice = (input("Choose a VALID operation: "))
                 # Whoa. It did that for me?
 
-        # call other functions based on input - You need to do this
+        # Calls other functions based on input.
 
-        # TODO: You need to create other functions outside of main and call them here for each operation.
         if idChoice == "1":
             addMeal()
         elif idChoice == "2":
@@ -161,5 +179,5 @@ def main():
             break
 
 
-if __name__ == "__main__":
+if __name__ == "__main__": #Stupid main calling defender. I don't even know what it actually does. It was just here.
     main()
